@@ -4,8 +4,9 @@ ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
-      ca-certificates curl wget tar unzip tzdata iproute2 locales libstdc++6 libgcc-s1 \
- && rm -rf /var/lib/apt/lists/* \
+      ca-certificates iproute2 \
+ && apt-get clean \
+ && rm -rf /var/lib/apt/lists/* /usr/share/doc/* /usr/share/man/* /usr/share/locale/* \
  && (userdel -r ubuntu 2>/dev/null || true) \
  && useradd -m -d /home/container -s /bin/bash container
 
